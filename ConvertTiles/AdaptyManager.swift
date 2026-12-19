@@ -67,11 +67,11 @@ class AdaptyManager {
         }
     }
     
-    func getPrice() async -> String {
+    func getPrice() async -> String? {
         if let products = await getProducts() {
-            return products.first?.localizedPrice ?? ""
+            return products.first?.localizedPrice
         } else {
-            return ""
+            return nil
         }
     }
 }

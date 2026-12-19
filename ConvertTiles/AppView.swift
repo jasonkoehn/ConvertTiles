@@ -26,14 +26,14 @@ struct AppView: View {
                 ScrollingGridView(accentColor: accentColor, scenePhase: _scenePhase, isEditing: $isEditing, haveAccentLines: $haveAccentLines)
                     .navigationTitle("Converters")
                     .toolbar {
-                        ToolbarItem(placement: .navigationBarLeading) {
+                        ToolbarItem(placement: .topBarLeading) {
                             Button(action: {
                                 showSettingsView.toggle()
                             }) {
                                 Image(systemName: "gear")
                             }
                         }
-                        ToolbarItemGroup(placement: .navigationBarTrailing) {
+                        ToolbarItem(placement: .topBarTrailing) {
                             Button(action: {
                                 isEditing.toggle()
                             }) {
@@ -45,6 +45,9 @@ struct AppView: View {
                                         .font(.system(size: 19))
                                 }
                             }
+                        }
+                        ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                        ToolbarItem(placement: .topBarTrailing) {
                             Button(action: {
                                 if pro {
                                     showAddConverterView.toggle()

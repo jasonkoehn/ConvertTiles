@@ -14,7 +14,7 @@ struct LaunchView: View {
     @State var showProgressView: Bool = false
     @State var showSucceededAlert: Bool = false
     @State var showFailedAlert: Bool = false
-    @State var price: String = ""
+    @State var price: String?
     var body: some View {
         VStack(spacing: 10) {
             Group {
@@ -54,9 +54,15 @@ struct LaunchView: View {
                         Text("Lifetime Purchase:  ")
                             .foregroundColor(.green)
                             .font(.system(size: 17))
-                        Text(price)
-                            .foregroundColor(.blue)
-                            .font(.system(size: 17))
+                        if let price = price {
+                            Text(price)
+                                .foregroundColor(.blue)
+                                .font(.system(size: 17))
+                        } else {
+                            Text("loading...")
+                                .foregroundColor(.gray)
+                                .font(.system(size: 17))
+                        }
                         
                     }
                 }
