@@ -15,6 +15,14 @@ struct SettingsView: View {
     @Binding var haveAccentLines: Bool
     @Binding var accentColor: Color
     @State var showPaywallView: Bool = false
+    
+    @State private var showCodeAlert: Bool = false
+    @State private var code: String = ""
+    @AppStorage("FullUnlock") private var fullUnlock: Bool = false
+    
+    let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as! String
+    let appBuild = Bundle.main.infoDictionary?["CFBundleVersion"] as! String
+    
     var body: some View {
         List {
             Section("Color Scheme") {
@@ -77,7 +85,7 @@ struct SettingsView: View {
                     }
                 }
             }
-            .onChange(of: accentColor) { _ in
+            .onChange(of: accentColor) {
                 UserDefaults.standard.set(encodeColor(color: accentColor), forKey: "accentColor")
             }
             if !pro {
@@ -91,6 +99,21 @@ struct SettingsView: View {
                     }
                 }
             }
+            Section {
+                Text("This app is the work of one person. I don't sell display ads and will never track or sell your information. Instead I rely on purchases of the Pro version to support app development.")
+                    .font(.system(size: 12))
+                    .fontDesign(.serif)
+            } footer: {
+                HStack {
+                    Spacer()
+                    Text("Version \(appVersion)(\(appBuild))")
+                        .fontDesign(.serif)
+                        .onTapGesture(count: 3) {
+                            showCodeAlert.toggle()
+                        }
+                }
+            }
+            
         }
         .navigationTitle("Settings")
         .toolbar {
@@ -105,6 +128,15 @@ struct SettingsView: View {
         .fullScreenCover(isPresented: $showPaywallView) {
             NavigationStack {
                 PaywallView()
+            }
+        }
+        .alert("Enter Unlock Code", isPresented: $showCodeAlert) {
+            TextField("Enter code", text: $code)
+            Button("OK") {
+                if code == "C4T8P" {
+                    fullUnlock = true
+                    pro = true
+                }
             }
         }
     }

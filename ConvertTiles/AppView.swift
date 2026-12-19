@@ -83,7 +83,7 @@ struct AppView: View {
             }
         }
         .preferredColorScheme(colorScheme == "system" ? nil : (colorScheme == "dark" ? .dark : .light))
-        .onChange(of: store.converters) { _ in
+        .onChange(of: store.converters) {
             store.saveConverters()
         }
     }
