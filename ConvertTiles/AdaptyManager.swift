@@ -20,7 +20,7 @@ class AdaptyManager {
     func getAccessLevel() async -> Bool {
         do {
             let profile = try await Adapty.getProfile()
-            if profile?.accessLevels[accessLevelKey]?.isActive == true {
+            if profile.accessLevels[accessLevelKey]?.isActive == true {
                 return true
             } else {
                 return false
@@ -33,7 +33,7 @@ class AdaptyManager {
     func makePurchase(product: AdaptyPaywallProduct) async -> Bool {
         do {
             let purchaseResult = try await Adapty.makePurchase(product: product)
-            if purchaseResult.accessLevels[accessLevelKey]?.isActive == true {
+            if purchaseResult.profile.accessLevels[accessLevelKey]?.isActive == true {
                 return true
             } else {
                 return false
@@ -58,7 +58,7 @@ class AdaptyManager {
     
     func getProducts() async -> [AdaptyPaywallProduct]? {
         do {
-            guard let paywall = try await Adapty.getPaywall("paywall-1") else {return []}
+            let paywall = try! await Adapty.getPaywall(placementId: "paywall-1") 
             try await Adapty.logShowPaywall(paywall)
             let products = try await Adapty.getPaywallProducts(paywall: paywall)
             return products
